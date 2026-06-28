@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحميل تطبيق base.apk</title>
+    <style>
+        /* إعدادات التهيئة العامة للتجاوب */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #111827);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* خلفية نيون مرنة */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.3;
+        }
+        body::before { background: #4f46e5; top: 10%; left: 10%; }
+        body::after { background: #06b6d4; bottom: 10%; right: 10%; }
+
+        /* الكرت الزجاجي المتجاوب */
+        .download-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px 20px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            width: 100%;
+            max-width: 400px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @media (min-width: 480px) {
+            .download-card {
+                padding: 40px 35px;
+            }
+        }
+
+        /* الأيقونة */
+        .icon-box {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(79, 70, 229, 0.1));
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .icon-box svg {
+            width: 40px;
+            height: 40px;
+            fill: #06b6d4;
+        }
+
+        /* النصوص */
+        .title {
+            color: #ffffff;
+            font-size: 22px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .file-name {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 25px;
+            direction: ltr;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 14px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* تفاصيل الملف */
+        .file-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px 5px;
+            gap: 10px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .detail-label {
+            color: #64748b;
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            color: #e2e8f0;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* زر التحميل المتجاوب بالرابط المباشر */
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #06b6d4, #4f46e5);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .download-btn:hover::before {
+            left: 100%;
+        }
+
+        @media (hover: hover) {
+            .download-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 0 25px rgba(79, 70, 229, 0.6);
+            }
+        }
+
+        .download-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .download-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: #ffffff;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-4px); }
+            60% { transform: translateY(-2px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="download-card">
+        <div class="icon-box">
+            <svg viewBox="0 0 24 24">
+                <path d="M16.63 3.61l1.47-1.47a.75.75 0 011.06 1.06l-1.31 1.31A10.02 10.02 0 0122 13h-2c0-4.41-3.59-8-8-8S4 8.59 4 13H2c0-3.9 2.5-7.22 6.15-8.49L6.84 3.2a.75.75 0 111.06-1.06l1.47 1.47A10.03 10.03 0 0112 3c1.66 0 3.24.41 4.63 1.11zM2 14h20v5a3 3 0 01-3 3H5a3 3 0 01-3-3v-5zm10 2a1 1 0 100 2 1 1 0 000-2z"/>
+            </svg>
+        </div>
+
+        <h1 class="title">جاهز للتحميل</h1>
+        <span class="file-name">base.apk</span>
+
+        <div class="file-details">
+            <div class="detail-item">
+                <span class="detail-label">الحجم</span>
+                <span class="detail-value">42.5 MB</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">الإصدار</span>
+                <span class="detail-value">v1.0.4</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">الفحص</span>
+                <span class="detail-value" style="color: #10b981;">آمن 100%</span>
+            </div>
+        </div>
+
+        <a href="https://drive.google.com/uc?export=download&id=1SUn0yeJMNLyevW7kwoWJkoQCiFswPPAH" download="base.apk" class="download-btn">
+            <span>تحميل الملف الآن</span>
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2v14M5 12l7 7 7-7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+        </a>
+    </div>
+
+</body>
+</html>
